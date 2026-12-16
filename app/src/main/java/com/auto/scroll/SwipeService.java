@@ -21,13 +21,18 @@ public class SwipeService extends AccessibilityService {
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             if (!running) return;
-            if (fg.equals("com.zhiliaoapp.musically") || fg.equals("com.ss.android.ugc.trill")) swipe();
+            if (isTikTok(fg)) swipe();
             SharedPreferences p = getSharedPreferences("s", Context.MODE_PRIVATE);
             int sec = p.getInt("sec", 8);
             long delay = sec * 1000L + rnd.nextInt(1500);
             h.postDelayed(this, delay);
         }
     };
+
+    private static boolean isTikTok(String p) {
+        p = p.toLowerCase();
+        return p.contains("musically") || p.contains("trill") || p.contains("tiktok") || p.contains("ugc");
+    }
 
     private void swipe() {
         DisplayMetrics m = getResources().getDisplayMetrics();

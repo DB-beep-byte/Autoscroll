@@ -12,7 +12,7 @@
             </intent-filter>
         </activity>
         <service android:name=".SwipeService"
-            android:exported="false"
+            android:exported="true"
             android:label="АвтоЛисталка"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
