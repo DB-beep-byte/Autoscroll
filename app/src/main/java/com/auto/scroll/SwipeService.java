@@ -113,7 +113,7 @@ public class SwipeService extends AccessibilityService {
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                 PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.START | Gravity.CENTER_VERTICAL;
-        overlay.setVisibility(View.GONE);
+        overlay.setVisibility(View.VISIBLE);
         wm.addView(overlay, lp);
     }
 
@@ -132,7 +132,7 @@ public class SwipeService extends AccessibilityService {
         String p = e.getPackageName().toString();
         if (p.equals(getPackageName()) || p.equals("com.android.systemui")) return;
         fg = p;
-        if (overlay != null) overlay.setVisibility(isTikTok(fg) ? View.VISIBLE : View.GONE);
+        if (overlay != null) overlay.setVisibility(View.VISIBLE);
     }
 
     @Override public void onInterrupt() {}
